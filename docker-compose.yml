@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: phone_address_redis
+    ports:
+      - "6379:6379"
+
+  api:
+    build: .
+    container_name: phone_address_api
+    working_dir: /app
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - PYTHONPATH=/app
+    depends_on:
+      - redis
+    ports:
+      - "8000:8000"
+
